@@ -7,7 +7,8 @@
 # =========================================================
 CODE_COMPLET.txt
 exporter_code.ps1
-
+env.txt
+suivis.txt
 # =========================================================
 # Factures g√©n√©r√©es
 # =========================================================
@@ -55,5 +56,6 @@ config/*.local.php
 Thumbs.db
 desktop.ini
 .DS_Store
-# RÈglages VS Code (propres ‡ chaque poste)
+# RÔøΩglages VS Code (propres ÔøΩ chaque poste)
 .vscode/
+
