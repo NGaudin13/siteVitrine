@@ -10,9 +10,12 @@
 require_once PATH_MODELS . 'PageModel.php';
 require_once PATH_MODELS . 'SectionModel.php';
 require_once PATH_MODELS . 'ContentBlockModel.php';
+require_once PATH_LIB . 'ImageUpload.php';
 
 class AdminPresentationController
 {
+    private const MAX_LOGOS = 12;
+
     private PDO $pdo;
     private PageModel $pageModel;
     private SectionModel $sectionModel;
@@ -93,7 +96,8 @@ class AdminPresentationController
 
         try {
             match ($slug) {
-                'presentation-path' => $this->enregistrerParcours($sectionId),
+                'presentation-path'  => $this->enregistrerParcours($sectionId),
+                'presentation-trust' => $this->enregistrerLogos($sectionId),
                 default             => throw new InvalidArgumentException("Section non gérée : {$slug}"),
             };
         } catch (InvalidArgumentException $e) {
@@ -152,6 +156,80 @@ class AdminPresentationController
                     'title' => ['span', $ligne['title']],
                     'desc'  => ['p',    $ligne['desc']],
                     'level' => ['span', $ligne['level']],
+                ]);
+            }
+        });
+    }
+
+    /**
+     * Section "Ils nous font confiance" : titre + intro + jusqu'à 12 logos.
+     * Les logos sont renumérotés dans l'ORDRE AFFICHÉ dans l'admin.
+     * Un logo supprimé dans l'admin disparaît du site.
+     */
+    private function enregistrerLogos(int $sectionId): void
+    {
+        $title = $this->champ('title');
+        $intro = $this->champ('intro');
+
+        if ($title === '') {
+            throw new InvalidArgumentException('Le titre est obligatoire.');
+        }
+
+        $lignes = $_POST['logos'] ?? [];
+        if (!is_array($lignes)) {
+            $lignes = [];
+        }
+        if (count($lignes) > self::MAX_LOGOS) {
+            throw new InvalidArgumentException('Maximum ' . self::MAX_LOGOS . ' logos.');
+        }
+
+        // 1) Validation de TOUS les logos avant d'écrire quoi que ce soit
+        $logos    = [];
+        $position = 0;
+
+        foreach ($lignes as $cleFormulaire => $ligne) {
+            $position++;
+            $logo = [
+                'alt'     => trim((string) ($ligne['alt'] ?? '')),
+                'src'     => trim((string) ($ligne['image_src'] ?? '')),
+                'fichier' => ImageUpload::depuisTableauMultiple('logos', $cleFormulaire, 'image_file'),
+            ];
+
+            if ($logo['alt'] === '') {
+                throw new InvalidArgumentException("Nom de l’entreprise obligatoire (logo n°{$position}).");
+            }
+            if ($logo['fichier']) {
+                ImageUpload::verifier($logo['fichier'], " (logo n°{$position})");
+            } elseif ($logo['src'] === '') {
+                throw new InvalidArgumentException("Image obligatoire : chargez un logo (logo n°{$position}).");
+            }
+
+            $logos[$position] = $logo;
+        }
+
+        // 2) Enregistrement des nouvelles images (tout est valide)
+        foreach ($logos as $position => $logo) {
+            if ($logo['fichier']) {
+                $logos[$position]['src'] = ImageUpload::enregistrer($logo['fichier'], "presentation_logo_{$position}");
+            }
+        }
+
+        // 3) Écriture en base : tout ou rien
+        $this->enTransaction(function () use ($sectionId, $title, $intro, $logos) {
+
+            $this->contentBlockModel->upsertBySectionSlot($sectionId, 'title', [
+                'type' => 'h2', 'text' => $title, 'order_index' => 10, 'is_active' => 1,
+            ]);
+            $this->contentBlockModel->upsertBySectionSlot($sectionId, 'intro', [
+                'type' => 'p', 'text' => $intro, 'order_index' => 20, 'is_active' => 1,
+            ]);
+
+            $this->contentBlockModel->disableBySectionSlotPrefix($sectionId, 'logo_');
+
+            foreach ($logos as $n => $logo) {
+                $this->contentBlockModel->upsertBySectionSlot($sectionId, "logo_{$n}_img", [
+                    'type' => 'img', 'src' => $logo['src'], 'alt' => $logo['alt'],
+                    'order_index' => 100 + ($n * 10), 'is_active' => 1,
                 ]);
             }
         });

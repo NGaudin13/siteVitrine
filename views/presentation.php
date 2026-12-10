@@ -727,3 +727,45 @@ $heroImage = 'assets/images/presentation2.jpg';
         </div>
     </div>
 </section>
+
+<?php
+// ================= PRÉSENTATION / ILS NOUS FONT CONFIANCE (DYNAMIQUE) =================
+// Logos gérés dans l'admin (Présentation > "Ils nous font confiance"). Section masquée s'il n'y en a aucun.
+$trust     = $sectionsContent['presentation-trust'] ?? [];
+$trustLogos = [];
+for ($i = 1; $i <= 12; $i++) {
+    $src = trim((string) ($trust["logo_{$i}_img"]['src'] ?? ''));
+    if ($src !== '') {
+        $trustLogos[] = ['src' => $src, 'alt' => (string) ($trust["logo_{$i}_img"]['alt'] ?? '')];
+    }
+}
+$trustTitle = trim((string) ($trust['title'] ?? '')) ?: 'Ils nous font confiance';
+$trustIntro = trim((string) ($trust['intro'] ?? ''));
+?>
+<?php if (!empty($trustLogos)): ?>
+<section class="presentation-trust py-5">
+    <div class="container">
+
+        <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+            <span class="section-kicker badge text-bg-light text-uppercase px-3 py-2">Références</span>
+            <h2 class="display-6 fw-bold mt-3 mb-2"><?= htmlspecialchars($trustTitle) ?></h2>
+            <?php if ($trustIntro !== ''): ?>
+                <p class="text-muted mb-0"><?= htmlspecialchars($trustIntro) ?></p>
+            <?php endif; ?>
+        </div>
+
+        <div class="presentation-trust__grid">
+            <?php foreach ($trustLogos as $logo): ?>
+                <div class="presentation-trust__card">
+                    <img
+                        src="<?= htmlspecialchars(url_asset($logo['src']), ENT_QUOTES, 'UTF-8') ?>"
+                        alt="<?= htmlspecialchars($logo['alt'], ENT_QUOTES, 'UTF-8') ?>"
+                        loading="lazy"
+                    >
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+    </div>
+</section>
+<?php endif; ?>

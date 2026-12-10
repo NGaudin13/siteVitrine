@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 10 déc. 2026 à 15:10
+-- Généré le : jeu. 10 déc. 2026 à 15:56
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -112,7 +112,11 @@ INSERT INTO `content_block` (`id`, `section_id`, `type`, `slot`, `text`, `src`, 
 (266, 21, 'img', 'domain_5_img', NULL, 'assets/images/hopitalCVC2.jpg', 'Systèmes CVC en bâtiment hospitalier', NULL, 152, 1, '2026-02-20 22:44:55', '2026-02-21 18:39:57'),
 (267, 21, 'h3', 'domain_6_title', 'Bâtiments industriels & techniques', NULL, NULL, NULL, 160, 1, '2026-02-20 22:44:55', '2026-02-21 18:39:57'),
 (268, 21, 'p', 'domain_6_desc', 'Projets industriels intégrant process, structures et réseaux, avec une approche BIM orientée coordination et fiabilité des données.', NULL, NULL, NULL, 161, 1, '2026-02-20 22:44:55', '2026-02-21 18:39:57'),
-(269, 21, 'img', 'domain_6_img', NULL, 'assets/images/HP_IMG-Entreprise.png', 'Bâtiment industriel technique', NULL, 162, 1, '2026-02-20 22:44:55', '2026-02-21 18:39:57');
+(269, 21, 'img', 'domain_6_img', NULL, 'assets/images/HP_IMG-Entreprise.png', 'Bâtiment industriel technique', NULL, 162, 1, '2026-02-20 22:44:55', '2026-02-21 18:39:57'),
+(279, 22, 'h2', 'title', 'Ils nous font confiance', NULL, NULL, NULL, 10, 1, '2026-12-10 15:53:33', '2026-12-10 15:53:33'),
+(280, 22, 'p', 'intro', 'Quelques-unes des entreprises avec lesquelles nous travaillons.', NULL, NULL, NULL, 20, 1, '2026-12-10 15:53:33', '2026-12-10 15:53:33'),
+(281, 22, 'img', 'logo_1_img', NULL, 'assets/images/logo_vinci.png', 'VINCI Construction Grands Projets', NULL, 110, 1, '2026-12-10 15:53:33', '2026-12-10 15:53:33'),
+(282, 22, 'img', 'logo_2_img', NULL, 'assets/images/logo_sources.png', 'Sources', NULL, 120, 1, '2026-12-10 15:53:33', '2026-12-10 15:53:33');
 
 -- --------------------------------------------------------
 
@@ -190,7 +194,8 @@ INSERT INTO `section` (`id`, `page_id`, `slug`, `admin_title`, `template`, `orde
 (4, 1, 'home-about', 'Accueil - À propos', 'home-about', 40, 1, '2026-01-21 18:29:34', '2026-01-21 18:29:34'),
 (18, 2, 'presentation-path', 'Présentation - Réalisations et compétences dans  l\'entreprise', 'presentation-path', 30, 1, '2026-01-24 01:02:54', '2026-01-24 04:01:51'),
 (19, 4, 'contact-nature-demande', 'Contact – Nature de la demande', 'contact-form', 10, 1, '2026-01-24 05:12:53', '2026-01-24 05:52:14'),
-(21, 1, 'home-domains', 'Accueil - Domaines d’intervention', 'home-domains', 30, 1, '2026-02-20 22:44:55', '2026-02-20 22:44:55');
+(21, 1, 'home-domains', 'Accueil - Domaines d’intervention', 'home-domains', 30, 1, '2026-02-20 22:44:55', '2026-02-20 22:44:55'),
+(22, 2, 'presentation-trust', 'Présentation - Ils nous font confiance', 'presentation-trust', 40, 1, '2026-12-10 15:53:33', '2026-12-10 15:53:33');
 
 -- --------------------------------------------------------
 
@@ -274,7 +279,7 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT pour la table `content_block`
 --
 ALTER TABLE `content_block`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=279;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=283;
 
 --
 -- AUTO_INCREMENT pour la table `page`
@@ -292,7 +297,7 @@ ALTER TABLE `role`
 -- AUTO_INCREMENT pour la table `section`
 --
 ALTER TABLE `section`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT pour la table `user`
