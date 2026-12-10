@@ -123,6 +123,15 @@
     color: #1877F2 !important;   
 }
 
+/* icônes d'adresse : même largeur pour aligner tous les textes */
+.footer .footer-icon {
+    flex: 0 0 1.5rem;
+    width: 1.5rem;
+    margin-right: .75rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
 /* Icône WhatsApp blanche dans le bouton du footer */
 .footer .btn-success i {
     color: #ffffff !important;

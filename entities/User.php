@@ -12,6 +12,7 @@ class User
     private string $company_name;
     private ?string $opening_hours;
     private ?string $response_delay;
+    private ?string $linkedin_url = null;
     private ?string $password_hash = null; // AJOUTE ÇA
     private ?string $createdAt;
     private ?string $updatedAt;
@@ -68,6 +69,23 @@ class User
         return $this->response_delay;
     }
 
+    public function getLinkedinUrl(): ?string
+    {
+        return $this->linkedin_url ?? null;
+    }
+
+    /**
+     * Vrai si un lien LinkedIn exploitable est enregistré.
+     * Les vues n'affichent l'icône que dans ce cas (et jamais un lien
+     * qui ne commencerait pas par https://, comme javascript:...).
+     */
+    public function hasLinkedin(): bool
+    {
+        $url = $this->getLinkedinUrl();
+
+        return $url !== null && str_starts_with($url, 'https://');
+    }
+
     public function getPasswordHash(): ?string
     {
         return $this->password_hash ?? null;
@@ -115,6 +133,14 @@ class User
     public function setResponseDelay(?string $responseDelay): self
     {
         $this->response_delay = $responseDelay;
+        return $this;
+    }
+
+    /** Un champ vide devient NULL en base (= pas d'icône LinkedIn). */
+    public function setLinkedinUrl(?string $linkedinUrl): self
+    {
+        $linkedinUrl = $linkedinUrl === null ? '' : trim($linkedinUrl);
+        $this->linkedin_url = $linkedinUrl === '' ? null : $linkedinUrl;
         return $this;
     }
     

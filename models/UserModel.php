@@ -36,6 +36,7 @@ class UserModel
                 address = :address,
                 opening_hours = :opening_hours,
                 response_delay = :response_delay,
+                linkedin_url = :linkedin_url,
                 updated_at = NOW()
             WHERE id = :id
         ";
@@ -55,6 +56,7 @@ class UserModel
             'address'  => $user->getAddress(),
             'opening_hours'   => $user->getOpeningHours(),
             'response_delay'  => $user->getResponseDelay(),
+            'linkedin_url'    => $user->getLinkedinUrl(),
             'id'       => $user->getId(),
         ]);
     }

@@ -7,6 +7,7 @@
 // (déclarées ici pour VS Code / Intelephense).
 /** @var User        $admin */
 /** @var string|null $flashSuccess */
+/** @var array<string,string> $errors */
 
 ?>
 
@@ -22,6 +23,14 @@
     <?php if (!empty($flashSuccess)): ?>
         <div class="alert alert-success">
             <?= htmlspecialchars($flashSuccess) ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if (!empty($errors)): ?>
+        <div class="alert alert-danger">
+            <?php foreach ($errors as $message): ?>
+                <div><?= htmlspecialchars($message) ?></div>
+            <?php endforeach; ?>
         </div>
     <?php endif; ?>
 
@@ -97,6 +106,23 @@
                 required
                 value="<?= htmlspecialchars($admin->getResponseDelay() ?? '') ?>"
             >
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="col-12">
+            <label class="form-label" for="linkedin_url">Lien LinkedIn</label>
+            <input
+                type="url"
+                id="linkedin_url"
+                name="linkedin_url"
+                class="form-control<?= isset($errors['linkedin_url']) ? ' is-invalid' : '' ?>"
+                placeholder="https://www.linkedin.com/company/..."
+                maxlength="255"
+                value="<?= htmlspecialchars($admin->getLinkedinUrl() ?? '') ?>"
+            >
+            <div class="form-text">
+                Facultatif. Laisser vide pour ne pas afficher l’icône LinkedIn sur le site.
+            </div>
         </div>
 
         <!-- Submit -->

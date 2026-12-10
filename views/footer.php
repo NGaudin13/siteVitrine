@@ -20,14 +20,14 @@
             <div class="col-lg-3 col-md-6">
                 <h3 class="text-light mb-4">Adresse</h3>
 
-                <p class="mb-2 d-flex justify-content-lg-end">
-                    <i class="fa fa-map-marker-alt text-primary me-3"></i>
-                    <?= nl2br(htmlspecialchars($siteUser->getAddress() ?? '')) ?>
+                <p class="mb-2 d-flex align-items-start">
+                    <i class="fa fa-map-marker-alt text-primary fa-fw flex-shrink-0 me-3"></i>
+                    <span><?= nl2br(htmlspecialchars($siteUser->getAddress() ?? '')) ?></span>
                 </p>
 
                 <?php if (!empty($siteUser?->getPhone())): ?>
                     <p class="mb-2">
-                        <i class="fa fa-phone-alt text-primary me-3"></i>
+                        <i class="fa fa-phone-alt text-primary fa-fw flex-shrink-0 me-3"></i>
                         <a class="text-reset"
                         href="tel:<?= preg_replace('/\s+/', '', $siteUser->getPhone()) ?>">
                             <?= htmlspecialchars($siteUser->getPhone()) ?>
@@ -37,7 +37,7 @@
 
                 <?php if (!empty($siteUser?->getEmail())): ?>
                     <p class="mb-2">
-                        <i class="fa fa-envelope text-primary me-3"></i>
+                        <i class="fa fa-envelope text-primary fa-fw flex-shrink-0 me-3"></i>
                         <a class="text-reset"
                         href="mailto:<?= htmlspecialchars($siteUser->getEmail()) ?>">
                             <?= htmlspecialchars($siteUser->getEmail()) ?>
@@ -45,11 +45,16 @@
                     </p>
                 <?php endif; ?>
 
-                <div class="d-flex pt-2">
-                    <a class="btn btn-square btn-outline-body me-0" href="#" target="_blank">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                </div>
+                <?php if ($siteUser?->hasLinkedin()): ?>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-square btn-outline-body me-0"
+                           href="<?= htmlspecialchars($siteUser->getLinkedinUrl()) ?>"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                <?php endif; ?>
             </div>
 
             <!-- Services -->

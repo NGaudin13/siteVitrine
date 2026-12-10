@@ -49,6 +49,7 @@ class AdminDashboardController
                 ->setPhone(trim($_POST['phone'] ?? ''))
                 ->setOpeningHours(trim($_POST['opening_hours'] ?? ''))
                 ->setResponseDelay(trim($_POST['response_delay'] ?? ''))
+                ->setLinkedinUrl($_POST['linkedin_url'] ?? '')
                 ->setAddress(trim($_POST['address'] ?? ''));
 
             // =========================
@@ -65,6 +66,21 @@ class AdminDashboardController
                 !filter_var($admin->getEmail(), FILTER_VALIDATE_EMAIL)
             ) {
                 $errors['email'] = "Adresse email invalide.";
+            }
+
+            // Lien LinkedIn : vide (= pas d'icône) OU lien https://...linkedin.com
+            $linkedin = $admin->getLinkedinUrl();
+
+            if ($linkedin !== null) {
+                $host = strtolower((string) parse_url($linkedin, PHP_URL_HOST));
+
+                if (mb_strlen($linkedin) > 255) {
+                    $errors['linkedin_url'] = "Lien trop long (255 caractères max).";
+                } elseif (!str_starts_with($linkedin, 'https://') || !filter_var($linkedin, FILTER_VALIDATE_URL)) {
+                    $errors['linkedin_url'] = "Le lien doit être une adresse complète commençant par https://";
+                } elseif ($host !== 'linkedin.com' && !str_ends_with($host, '.linkedin.com')) {
+                    $errors['linkedin_url'] = "Le lien doit pointer vers linkedin.com.";
+                }
             }
 
             // =========================

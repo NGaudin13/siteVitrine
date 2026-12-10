@@ -38,7 +38,7 @@ def test_mentions_reprennent_les_coordonnees_de_l_admin(client):
     html = client.get(url("mentions"), timeout=10).text
 
     assert "contact@oflabim.fr" in html          # email saisi dans l'admin
-    assert "Villeurbanne" in html                 # adresse saisie dans l'admin
+    assert "Ponthieu" in html                     # adresse saisie dans l'admin (rue de Ponthieu)
 
 
 @pytest.mark.parametrize("page", PAGES_PUBLIQUES)

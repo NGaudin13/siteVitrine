@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : mer. 02 sep. 2026 à 13:32
+-- Généré le : jeu. 10 déc. 2026 à 15:10
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -47,10 +47,10 @@ CREATE TABLE `content_block` (
 --
 
 INSERT INTO `content_block` (`id`, `section_id`, `type`, `slot`, `text`, `src`, `alt`, `href`, `order_index`, `is_active`, `created_at`, `updated_at`) VALUES
-(1, 2, 'h2', 'title', 'Le BIM, au cœur de la coordination de vos projets', NULL, NULL, NULL, 10, 1, '2026-01-21 20:22:18', '2026-09-02 13:15:46'),
-(2, 2, 'p', 'text_1', 'Le BIM (Building Information Modeling) repose sur une maquette numérique 3D qui centralise l’ensemble des données techniques du projet. Elle devient une base commune de travail pour tous les intervenants.', NULL, NULL, NULL, 20, 1, '2026-01-21 20:22:18', '2026-09-02 13:15:46'),
-(3, 2, 'p', 'text_2', 'Cette approche collaborative permet de mieux anticiper les contraintes, d’aligner les décisions techniques et de fiabiliser les échanges tout au long du projet, de la conception au chantier. La maquette BIM ne se limite pas à un modèle 3D : elle intègre l’ensemble des données techniques du bâtiment (matériaux, quantités, performances, coûts, planning), faisant de l’ingénieur BIM le garant de la cohérence, de la qualité et de la gestion des informations du projet.', NULL, NULL, NULL, 30, 1, '2026-01-21 20:22:18', '2026-09-02 13:15:46'),
-(4, 2, 'img', 'image', NULL, 'assets/images/accueil_home-bim_20260220_235046.jpg', 'Coordination BIM et travail collaboratif autour d’une maquette numérique', NULL, 40, 1, '2026-01-21 20:22:18', '2026-09-02 13:15:46'),
+(1, 2, 'h2', 'title', 'Le BIM, au cœur de la coordination de vos projets', NULL, NULL, NULL, 10, 1, '2026-01-21 20:22:18', '2026-11-04 04:50:22'),
+(2, 2, 'p', 'text_1', 'Le BIM (Building Information Modeling) repose sur une maquette numérique 3D qui centralise l’ensemble des données techniques du projet. Elle devient une base commune de travail pour tous les intervenants.', NULL, NULL, NULL, 20, 1, '2026-01-21 20:22:18', '2026-11-04 04:50:22'),
+(3, 2, 'p', 'text_2', 'Cette approche collaborative permet de mieux anticiper les contraintes, d’aligner les décisions techniques et de fiabiliser les échanges tout au long du projet, de la conception au chantier. La maquette BIM ne se limite pas à un modèle 3D : elle intègre l’ensemble des données techniques du bâtiment (matériaux, quantités, performances, coûts, planning), faisant de l’ingénieur BIM le garant de la cohérence, de la qualité et de la gestion des informations du projet.', NULL, NULL, NULL, 30, 1, '2026-01-21 20:22:18', '2026-11-04 04:50:22'),
+(4, 2, 'img', 'image', NULL, 'assets/images/accueil_home-bim_20260220_235046.jpg', 'Coordination BIM et travail collaboratif autour d’une maquette numérique', NULL, 40, 1, '2026-01-21 20:22:18', '2026-11-04 04:50:22'),
 (161, 18, 'h2', 'col1_title', 'Réalisations & expérience', NULL, NULL, NULL, 10, 1, '2026-01-24 01:42:54', '2026-09-02 13:17:18'),
 (162, 18, 'p', 'col1_intro', 'Des missions menées sur le terrain, avec une approche orientée coordination, méthode et livrables fiables.', NULL, NULL, NULL, 20, 1, '2026-01-24 01:42:54', '2026-09-02 13:17:18'),
 (163, 18, 'span', 'timeline_1_title', 'Installations de traitement d’eau & STEP', NULL, NULL, NULL, 110, 1, '2026-01-24 01:42:54', '2026-09-02 13:17:18'),
@@ -212,15 +212,16 @@ CREATE TABLE `user` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `opening_hours` varchar(120) DEFAULT NULL,
-  `response_delay` varchar(120) DEFAULT NULL
+  `response_delay` varchar(120) DEFAULT NULL,
+  `linkedin_url` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `user`
 --
 
-INSERT INTO `user` (`id`, `role_id`, `email`, `phone`, `address`, `username`, `company_name`, `password_hash`, `is_active`, `last_login_at`, `created_at`, `updated_at`, `opening_hours`, `response_delay`) VALUES
-(1, 1, 'contact@oflabim.fr', '+33 7 66 80 16 68', '110 cours Tolstoï, 69100 Villeurbanne, FR', 'OFLABIM', 'OFLABIM', '$2y$10$dRs3HC.goTC5Sg51ak4BTOfJVykkO8XJHbsssCX8NqZU9eQOCodvm', 1, NULL, '2026-01-21 18:29:34', '2026-09-02 13:08:24', 'Lun – Ven : 9h00 – 19h00', 'Réponse sous 24–48h ouvrées');
+INSERT INTO `user` (`id`, `role_id`, `email`, `phone`, `address`, `username`, `company_name`, `password_hash`, `is_active`, `last_login_at`, `created_at`, `updated_at`, `opening_hours`, `response_delay`, `linkedin_url`) VALUES
+(1, 1, 'contact@oflabim.fr', '+33 7 66 80 16 68', '25 rue de Ponthieu 75008 Paris, FR', 'OFLABIM', 'OFLABIM', '$2y$10$OJo.WCcCGcHvtoRzN07nk.Sjjgigwj8wJq3MRgZ.lzuJnLVsAfpbW', 1, NULL, '2026-01-21 18:29:34', '2026-12-10 15:07:04', 'Lun – Ven : 9h00 – 19h00', 'Réponse sous 24–48h ouvrées', 'https://www.linkedin.com/company/oflabim/');
 
 --
 -- Index pour les tables déchargées

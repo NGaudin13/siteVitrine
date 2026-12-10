@@ -114,11 +114,16 @@
                 </a>
             </div>
 
-            <div class="h-100 d-inline-flex align-items-center">
-                <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href="#">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-            </div>
+            <?php if ($siteUser?->hasLinkedin()): ?>
+                <div class="h-100 d-inline-flex align-items-center">
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2"
+                       href="<?= htmlspecialchars($siteUser->getLinkedinUrl()) ?>"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            <?php endif; ?>
         </div>
 
     </div>
